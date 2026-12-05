@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Google Material Symbols (Outlined), only the icons in src/config/materialIcons.json. */
+@font-face {
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("./assets/fonts/material-symbols-outlined.woff2") format("woff2");
+}
+
+/* Page background like the reference (#EEEEEE), ONLY on our admin screen (body class from WordPress). */
+body.toplevel_page_syncifyer-cod #wpcontent,
+body.toplevel_page_syncifyer-cod #wpbody-content {
+  background-color: theme("colors.page-bg");
+}
+body.toplevel_page_syncifyer-cod #wpcontent {
+  padding-left: 0;
+}
+
+/*
+ * Everything below is scoped to #syncod-admin-root (Tailwind preflight is off),
+ * so the rest of wp-admin is never affected.
+ */
+@layer base {
+  #syncod-admin-root {
+    color: theme("colors.content.DEFAULT");
+    font-size: 14px;
+    /* Same font stack as wp-admin. */
+    font-family:
+      -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell,
+      "Helvetica Neue", sans-serif;
+  }
+
+  #syncod-admin-root *,
+  #syncod-admin-root *::before,
+  #syncod-admin-root *::after {
+    box-sizing: border-box;
+  }
+
+  #syncod-admin-root .material-symbols-outlined {
+    font-family: "Material Symbols Outlined";
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "liga";
+  }
+
+  /* Form controls don't inherit the font by default (textarea would use a monospace font). */
+  #syncod-admin-root input,
+  #syncod-admin-root select,
+  #syncod-admin-root textarea,
+  #syncod-admin-root button {
+    font-family: inherit;
+  }
+
+  /* wp-admin forms.css styles inputs globally; reset what conflicts with our components. */
+  #syncod-admin-root input,
+  #syncod-admin-root select,
+  #syncod-admin-root textarea {
+    min-height: 0;
+    max-width: 100%;
+    box-shadow: none;
+    line-height: 1.375rem;
+  }
+
+  #syncod-admin-root select {
+    background-image: none;
+  }
+
+  #syncod-admin-root a:focus {
+    box-shadow: none;
+  }
+}
